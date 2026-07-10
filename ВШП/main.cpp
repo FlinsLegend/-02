@@ -1,89 +1,70 @@
-//35
 #include <iostream>
-#include <locale>
 #include <string>
 using namespace std;
+struct Car {
+    string brand;
+    string model;
+    double price;
+};
+void InputCars(Car cars[], int size) {
+    for (int i = 0; i < size; ++i) {
+        cout << "Введите данные для автомобиля " << i + 1 << ":" << endl;
+
+        cout << "Марка: ";
+        cin >> cars[i].brand;
+
+        cout << "Модель: ";
+        cin >> cars[i].model;
+
+        cout << "Год выпуска: ";
+        cin >> cars[i].year;
+
+        cout << "Цена: ";
+        cin >> cars[i].price;
+
+        cout << endl;
+    }
+}
+
+void PrintCars(const Car cars[], int size) {
+    cout << "\n--- Список всех автомобилей ---" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Автомобиль #" << i + 1 << ": "
+             << cars[i].brand << " "
+             << cars[i].model << ", "
+             << cars[i].year << " г., "
+             << cars[i].price << " руб." << endl;
+    }
+    cout << "-------------------------------" << endl;
+}
+
+int FindNewestCar(const Car cars[], int size) {
+    if (size <= 0) return -1;
+
+    int newestIndex = 0;
+    for (int i = 1; i < size; ++i) {
+        if (cars[i].year > cars[newestIndex].year) {
+            newestIndex = i;
+        }
+    }
+    return newestIndex;
+}
 
 int main() {
-    const int a = 4;
-    const int b = 8;
-    int arr[a][b];
-    int sum = 0;
-
-    cout << "Введите элементы массива 4x8:\n";
-    for (int i = 0; i < a; i++) {
-        for (int j = 0; j < b; j++) {
-            cin >> arr[i][j];
-        }
+    const int SIZE = 5;
+    Car cars[SIZE];
+    InputCars(cars, SIZE);
+    PrintCars(cars, SIZE);
+    int newestIndex = FindNewestCar(cars, SIZE);
+    if (newestIndex != -1) {
+        cout << "\nСамый новый автомобиль:" << endl;
+        cout << "Марка: " << cars[newestIndex].brand << endl;
+        cout << "Модель: " << cars[newestIndex].model << endl;
+        cout << "Год выпуска: " << cars[newestIndex].year << endl;
+        cout << "Цена: " << cars[newestIndex].price << " руб." << endl;
+    } else {
+        cout << "Массив пуст." << endl;
     }
-
-    for (int i = 0; i < a; i++) {
-        for (int j = 0; j < b; j++) {
-            if (arr[i][j] % 2 == 0) {
-                sum += arr[i][j];
-            }
-        }
-    }
-
-    cout << "Сумма всех четных элементов: " << sum << endl;
-
-
-
-
-
-
-
-  //36
-        const int a = 5;
-        int arr[a][a];
-        int sum = 0;
-
-        cout << "Введите элементы массива 5x5:\n";
-        for (int i = 0; i < a; i++) {
-            for (int j = 0; j < a; j++) {
-                cin >> arr[i][j];
-            }
-        }
-        for (int i = 0; i < a; i++) {
-            sum += arr[i][i];
-        }
-
-      cout << "Сумма элементов на главной диагонали: " << sum << endl;
-
-
-
-
-
-
-    //37
-    const int aboba1 = 7;
-    const int aboba2 = 4;
-    int arr[aboba1][aboba2];
-
-    std::cout << "Введите элементы массива 7x4:\n";
-    for (int i = 0; i < aboba1; i++) {
-        for (int j = 0; j < aboba2; j++) {
-            std::cin >> arr[i][j];
-        }
-    }
-
-
-    int max_val = arr[0][0];
-    int max_row = 0;
-    int max_col = 0;
-
-    for (int i = 0; i < aboba1; i++) {
-        for (int j = 0; j < aboba2; j++) {
-            if (arr[i][j] > max_val) {
-                max_val = arr[i][j];
-                max_row = i;
-                max_col = j;
-            }
-        }
-    }
-
-   cout << "Максимальный элемент: " << max_val << endl;
-    cout << "Номер строки: " << max_row << ", номер столбца: " << max_col << endl;
 
     return 0;
 }
