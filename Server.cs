@@ -26,20 +26,16 @@ public class Server
             IsOnline = isOnline;
         }
 
-        // Обновление показателей
         public void UpdateMetrics(double newCpu, double newMemory, bool newIsOnline)
         {
-            // Проверка CPU
             if (newCpu > 90 && CpuLoad <= 90)
                 CpuOverload?.Invoke(this, new ServerEventArgs($"Сервер {IpAddress}: перегрузка CPU {newCpu}%"));
             CpuLoad = newCpu;
 
-            // Проверка памяти
             if (newMemory > 85 && MemoryLoad <= 85)
                 MemoryOverload?.Invoke(this, new ServerEventArgs($"Сервер {IpAddress}: перегрузка памяти {newMemory}%"));
             MemoryLoad = newMemory;
 
-            // Проверка доступности
             if (!newIsOnline && IsOnline)
                 ServerOffline?.Invoke(this, new ServerEventArgs($"Сервер {IpAddress} перешёл в офлайн"));
             else if (newIsOnline && !IsOnline)
