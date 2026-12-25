@@ -94,7 +94,6 @@ SmartHomeManager home = new SmartHomeManager();
 
             Validator<Password> passwordValidator = new Validator<Password>();
 
-            // Анонимный метод — использует локальную переменную minLength
             passwordValidator.AddRule("MinLength", delegate (Password p)
             {
                 if (p.Value.Length >= minLength) return null;
@@ -102,10 +101,10 @@ SmartHomeManager home = new SmartHomeManager();
                     $"Пароль должен содержать минимум {minLength} символов (сейчас {p.Value.Length})");
             });
 
-            // Обычный метод
+          
             passwordValidator.AddRule("HasDigit", CheckHasDigit);
 
-            // Анонимный метод
+           
             passwordValidator.AddRule("HasUpperCase", delegate (Password p)
             {
                 foreach (char c in p.Value)
@@ -113,11 +112,11 @@ SmartHomeManager home = new SmartHomeManager();
                 return new ValidationResult("HasUpperCase", "Нужна заглавная буква");
             });
 
-            // Лямбда-выражение
+   
             passwordValidator.AddRule("NotEmpty", p => string.IsNullOrEmpty(p.Value)
                 ? new ValidationResult("NotEmpty", "Пароль пустой") : null);
 
-            // Динамический массив паролей
+           
             List<Password> passwords = new List<Password>
             {
                 new Password("short"),
@@ -143,17 +142,17 @@ SmartHomeManager home = new SmartHomeManager();
 
             bookingValidator.AddRule("DateNotInPast", CheckDateNotInPast);
 
-            // Анонимный метод
+     
             bookingValidator.AddRule("PositiveGuests", delegate (Booking b)
             {
                 return b.Guests > 0 ? null : new ValidationResult("PositiveGuests", "Гостей > 0");
             });
 
-            // Лямбда-выражение
+    
             bookingValidator.AddRule("NotEmptyName", b => string.IsNullOrEmpty(b.Name)
                 ? new ValidationResult("NotEmptyName", "Имя пустое") : null);
 
-            // Динамический массив бронирований
+           
             List<Booking> bookings = new List<Booking>
             {
                 new Booking("Иван", DateTime.Today.AddDays(5), 2),
@@ -189,7 +188,7 @@ SmartHomeManager home = new SmartHomeManager();
   
          List<Server> servers = new List<Server>();
 
-            // 1. Добавление серверов
+      
             Console.WriteLine("=== ДОБАВЛЕНИЕ СЕРВЕРОВ ===\n");
             servers.Add(new Server(1, "192.168.1.1", 50, 60, true));
             servers.Add(new Server(2, "192.168.1.2", 45, 70, true));
@@ -203,16 +202,16 @@ SmartHomeManager home = new SmartHomeManager();
             FindById(servers, 2).UpdateMetrics(50, 90, true);  
             FindById(servers, 3).UpdateMetrics(40, 50, false);  
 
-            // 3. Восстановление сервера
+           
             Console.WriteLine("\n=== ВОССТАНОВЛЕНИЕ ===\n");
             FindById(servers, 3).UpdateMetrics(40, 50, true);   
 
-            // 4. Поиск по IP
+       
             Console.WriteLine("\n=== ПОИСК ПО IP ===\n");
             Server found = FindByIp(servers, "192.168.1.2");
             Console.WriteLine(found != null ? $"Найден: {found}" : "Сервер не найден.");
 
-            // 5. Удаление сервера
+       
             Console.WriteLine("\n=== УДАЛЕНИЕ СЕРВЕРА ===\n");
             Server toRemove = FindById(servers, 2);
             if (toRemove != null)
@@ -221,7 +220,7 @@ SmartHomeManager home = new SmartHomeManager();
                 Console.WriteLine($"Сервер {toRemove.IpAddress} удалён из списка.");
             }
 
-            // Итоговый список
+     
             Console.WriteLine("\nОставшиеся серверы:");
             foreach (var s in servers) Console.WriteLine(s);
 
@@ -238,7 +237,7 @@ SmartHomeManager home = new SmartHomeManager();
             return null;
         }
 
-        // Поиск сервера по IP
+ 
         static Server FindByIp(List<Server> list, string ipAddress)
         {
             foreach (var s in list)
