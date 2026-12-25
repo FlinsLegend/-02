@@ -2,7 +2,7 @@
 
 class Validator<T>
 {
-    // Два параллельных списка: имена правил и их методы проверки
+ 
     private List<string> names = new List<string>();
     private List<Validator<T>> validators1 = new List<Validator<T>>();
 
