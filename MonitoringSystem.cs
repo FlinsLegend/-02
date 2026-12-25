@@ -5,7 +5,7 @@ public class MonitoringSystem
     private Dictionary<int, Server> _servers = new Dictionary<int, Server>();
         private List<string> _log = new List<string>();
 
-        // Добавление сервера
+       
         public void AddServer(Server server)
         {
             if (_servers.ContainsKey(server.Id))
@@ -16,7 +16,7 @@ public class MonitoringSystem
 
             _servers[server.Id] = server;
 
-            // Подписка на события
+            
             server.CpuOverload += OnCpuOverload;
             server.MemoryOverload += OnMemoryOverload;
             server.ServerOffline += OnServerOffline;
@@ -25,7 +25,6 @@ public class MonitoringSystem
             AddLog($"Добавлен сервер: {server.IpAddress}");
         }
 
-        // Удаление сервера
         public void RemoveServer(int id)
         {
             if (!_servers.ContainsKey(id))
@@ -36,7 +35,6 @@ public class MonitoringSystem
 
             Server server = _servers[id];
 
-            // Отписка от событий
             server.CpuOverload -= OnCpuOverload;
             server.MemoryOverload -= OnMemoryOverload;
             server.ServerOffline -= OnServerOffline;
@@ -46,7 +44,6 @@ public class MonitoringSystem
             AddLog($"Удалён сервер: {server.IpAddress}");
         }
 
-        // Обновление показателей сервера
         public void UpdateServerMetrics(int id, double cpu, double memory, bool isOnline)
         {
             if (!_servers.ContainsKey(id))
@@ -58,8 +55,8 @@ public class MonitoringSystem
             _servers[id].UpdateMetrics(cpu, memory, isOnline);
         }
 
-        // Поиск по IP
-        public Server FindByIp(string ipAddress)
+     
+    public Server FindByIp(string ipAddress)
         {
             foreach (var server in _servers.Values)
             {
@@ -69,7 +66,7 @@ public class MonitoringSystem
             return null;
         }
 
-        // Просмотр журнала
+        
         public void ShowLog()
         {
             Console.WriteLine("\n=== ЖУРНАЛ СОБЫТИЙ ===");
@@ -82,7 +79,6 @@ public class MonitoringSystem
                 Console.WriteLine(entry);
         }
 
-        // Обработчики событий
         private void OnCpuOverload(object sender, ServerEventArgs e)
         {
             AddLog($"[ВНИМАНИЕ] {e.Message}");
